@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: campusbase-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-campusbase}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-campusbase}
+      POSTGRES_DB: ${POSTGRES_DB:-campusbase}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - campusbase_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-campusbase} -d ${POSTGRES_DB:-campusbase}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  campusbase_pgdata:

@@ -1,0 +1,11 @@
+// CampusBase Prisma Schema
+// Domain models will be added incrementally as modules are implemented.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
